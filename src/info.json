@@ -1,0 +1,17 @@
+{
+  "type": "MACRO",
+  "id": "cvt_temp_public_id",
+  "version": 1,
+  "securityGroups": [],
+  "displayName": "Azure Client IP",
+  "categories": [
+    "UTILITY"
+  ],
+  "description": "Handles the visitor's IP address in a server container hosted on Azure App Service. Returns an IP without port or IPv6 brackets.",
+  "containerContexts": [
+    "SERVER"
+  ],
+  "brand": {
+    "displayName": "Comprend"
+  }
+}

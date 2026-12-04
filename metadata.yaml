@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-homepage: "https://www.comprend.com?utm_source=gtm-community-template-gallery&utm_medium=<REPLACE WITH REPOSITORY NAME>"
-documentation: "https://github.com/comprend-gtm-templates/<REPLACE WITH REPOSITORY NAME>"
+homepage: "https://www.comprend.com"
+documentation: "https://github.com/comprend-gtm-templates/azure-client-ip"
 versions:
   - sha: <REPLACE WITH COMMIT SHA>
     changeNotes: |-

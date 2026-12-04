@@ -1,0 +1,11 @@
+[
+  {
+    "type": "CHECKBOX",
+    "name": "anonymize",
+    "checkboxText": "Anonymize IP",
+    "simpleValueType": true,
+    "help": "Anonymize the IP address before it is returned. If the address cannot be read as an IP, nothing is returned. Uncheck to return the full address.<br><br><strong>IPv4</strong><br>The last octet is set to 0.<br><code>217.210.13.248</code> → <code>217.210.13.0</code><br><br><strong>IPv6</strong><br>Only the first three groups are kept.<br><code>2600:3c03:1:2:3:4:5:6</code> → <code>2600:3c03:1::</code>",
+    "alwaysInSummary": true,
+    "defaultValue": true
+  }
+]
