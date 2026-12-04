@@ -15,6 +15,6 @@
 homepage: "https://www.comprend.com"
 documentation: "https://github.com/comprend-gtm-templates/azure-client-ip"
 versions:
-  - sha: <REPLACE WITH COMMIT SHA>
+  - sha: cc5ffe77daa35c9b6dc93b963b21c307b44fe5fd
     changeNotes: |-
       Initial release
