@@ -1,0 +1,9 @@
+# Installed by `comprend-gtm init`.
+# Opens a pull request when a new version of the template tools is published.
+# The repository needs Actions access to the package for this to work without a token.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly

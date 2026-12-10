@@ -1,0 +1,65 @@
+# Installed by `comprend-gtm init`. The logic lives in the
+# @comprend-gtm-templates/gtm-template-tools package, installed from package.json.
+# Do not edit: the rule comprend/scaffold-current compares this file with the package's copy.
+#
+# On a pull request that changes template.tpl, the workflow adds the new version to
+# metadata.yaml on the pull request branch, with the notes from the "## Change notes"
+# section of the description. Then it validates and reports one check per rule.
+name: GTM template
+
+on:
+  pull_request:
+    # "edited" re-runs the workflow when the change notes are added or changed.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  # Write access is used for the metadata.yaml commit on the pull request branch.
+  contents: write
+  packages: read
+  checks: write
+
+concurrency:
+  group: gtm-template-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The branch itself, not the temporary merge commit, so a commit can be added to it.
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+          # Full history: metadata.yaml refers to earlier commits.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@comprend-gtm-templates'
+          # No dependency cache in a job that holds a write token.
+          package-manager-cache: false
+
+      - name: Install the template tools
+        # The version comes from package-lock.json. Install scripts are not run.
+        run: npm ci --ignore-scripts
+
+      - name: Update metadata.yaml on the branch
+        if: github.event_name == 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npx --no-install comprend-gtm release --pull-request --push
+
+      - name: Validate
+        # A push made with the workflow token starts no new run, so this step also reports
+        # the checks for the commit added by the step above.
+        run: npx --no-install comprend-gtm validate --github --strict --remote

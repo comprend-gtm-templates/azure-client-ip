@@ -1,0 +1,11 @@
+{
+  "name": "azure-client-ip",
+  "private": true,
+  "devDependencies": {
+    "@comprend-gtm-templates/gtm-template-tools": "^0.1.1"
+  },
+  "scripts": {
+    "validate": "comprend-gtm validate",
+    "release": "comprend-gtm release"
+  }
+}
